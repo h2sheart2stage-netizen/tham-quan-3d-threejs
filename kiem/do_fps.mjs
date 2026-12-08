@@ -1,6 +1,7 @@
 // Đo khung hình/giây ban ngày và ban đêm ở từng điểm nhìn, kèm số tam giác, số lệnh vẽ; chụp ảnh mỗi điểm nhìn.
 //   node kiem/do_fps.mjs [địa chỉ trang | thư mục]
 // Ảnh: kiem/ket_qua/ngay_N.jpg, dem_N.jpg
+// Ban đêm vẽ qua hậu kỳ (bloom) nên số tam giác / lệnh vẽ in ra là của lượt cuối (1), không phải của cảnh.
 import { moTrang, moChrome, doiTai, DEM_KHUNG, KET_QUA, ngu } from './_chung.mjs';
 import { join } from 'node:path';
 

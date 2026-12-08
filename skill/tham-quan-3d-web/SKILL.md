@@ -106,7 +106,7 @@ node kiem/kiem_dien_thoai.mjs   # 4 mục: cần điều khiển, mất lệnh n
 node kiem/do_chuyen_dem.mjs     # khung dài nhất khi bấm "Ban đêm" lần đầu
 ```
 
-Không tham số thì tự bật máy chủ tạm. Chrome mở cửa sổ thật (có GPU) vì khung xem nhúng / tab ẩn bị hãm khung hình, số đo sai.
+Không tham số thì tự bật máy chủ tạm; `dist` = thử bản đóng gói; một địa chỉ http(s) = thử trang đang chạy (cả link GitHub Pages). Chrome mở cửa sổ thật (có GPU) vì khung xem nhúng / tab ẩn bị hãm khung hình, số đo sai.
 Đạt: ngày ≥ 60 khung/giây (Mac M2 ~120), đêm ≥ 45, điều khiển 9/9, điện thoại 4/4, khung dài nhất khi chuyển đêm < 400 ms.
 **Xem ảnh trong `kiem/ket_qua/`**: hướng HDRI, mặt trời, bóng, vật liệu, đèn đêm có giống render Blender không.
 
@@ -155,3 +155,5 @@ Báo lại link `https://<tài-khoản>.github.io/ten-kho/` (cập nhật sau ~1
 | Không đi qua được cửa | Hộp vật cản to hơn lối: đổi tên vật vào `vat_can.bo_ten_bat_dau` hoặc tách vật |
 | Bấm sân không đi | Bấm lên trời / xa hơn 30 m / trước khi bấm "Bắt đầu tham quan" |
 | Bài thử báo không thấy Chrome | Đặt biến `CHROME=/đường/dẫn/chrome` |
+| Vite báo "outside of Vite serving allow list" | `node_modules` là liên kết ra thư mục khác: chạy `npm install` thật trong thư mục dự án |
+| Ban đêm `do_fps` báo 1 tam giác | Bình thường: ban đêm vẽ qua hậu kỳ, số đếm là của lượt cuối |

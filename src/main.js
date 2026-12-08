@@ -61,7 +61,7 @@ function tienDo( ten, b ) {
 	$( 'tai-thanh' ).style.width = ( 100 * Math.min( 1, a / t ) ).toFixed( 1 ) + '%';
 }
 const xong = ( ten ) => tienDo( ten, KICH[ ten ] || 1e6 );
-const draco = new DRACOLoader().setDecoderPath( './draco/' );           // cong_cu/chep_draco.mjs chép bộ giải nén vào public/draco
+const draco = new DRACOLoader();          // three r187 tự kèm bộ giải nén Draco (Vite đóng gói vào dist/assets), không cần chép tay
 // trang nhúng có thể cấm WebAssembly: thử dịch một mô-đun rỗng, không được thì dùng bộ giải nén Draco bằng JS thuần
 try { await WebAssembly.instantiate( new Uint8Array( [ 0, 97, 115, 109, 1, 0, 0, 0 ] ) ); } catch ( _ ) { draco.setDecoderConfig( { type: 'js' } ); }
 const gltf = new GLTFLoader().setDRACOLoader( draco );

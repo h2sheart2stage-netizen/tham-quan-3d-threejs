@@ -2,7 +2,7 @@
 node_modules/
 # bản đóng gói (npm run build)
 dist/
-# dữ liệu cảnh do blender/xuat_web.py ghi ra, và bộ giải nén Draco chép từ three
+# dữ liệu cảnh do blender/xuat_web.py ghi ra
 public/
 _tam_xuat/
 # file Blender (cảnh mẫu dựng bằng blender/tao_canh_mau.py, cảnh riêng của bạn)

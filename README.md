@@ -139,6 +139,7 @@ node kiem/do_chuyen_dem.mjs
 ```
 
 Mỗi bài thử tự bật máy chủ tạm, mở Chrome thật (có GPU), in số đo và tự chấm "ĐẠT x/y"; ảnh chụp ở `kiem/ket_qua/`.
+Thêm `dist` sau lệnh (vd `node kiem/do_fps.mjs dist`) để thử bản đóng gói ở Bước 6, hoặc một địa chỉ web để thử trang đã đưa lên mạng.
 Đo khung hình phải bằng Chrome thật: khung xem nhúng trong app hay tab bị ẩn bị trình duyệt hãm, số đo sai.
 Chrome cài chỗ lạ thì đặt biến `CHROME=/duong/dan/chrome`.
 
@@ -220,7 +221,7 @@ src/di_chuyen.js            điều khiển chuột / chạm / phím, va chạm,
 src/anh_hoa.js              ảnh vẽ bằng canvas (trời đêm; bông anh đào của ví dụ cổng)
 index.html                  giao diện (màn tải, màn mở đầu, thanh nút)
 kiem/                       bài thử bằng Chrome thật
-cong_cu/                    chép bộ giải nén Draco, đóng gói skill
+cong_cu/dong_goi_skill.mjs  đóng gói skill thành thư mục + file zip
 dua_len_web.sh              đưa dist/ lên GitHub Pages
 vi_du_cong/                 cấu hình của cảnh cổng lễ hội (ví dụ thật)
 skill/tham-quan-3d-web/     skill cho Claude / agent (SKILL.md + tham_khao/)

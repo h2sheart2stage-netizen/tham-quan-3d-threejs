@@ -6,7 +6,8 @@
 // Tham số đầu tiên của mọi bài thử (tuỳ chọn):
 //   (bỏ trống)                    tự bật máy chủ vite cho thư mục kho này
 //   http://localhost:5173/        dùng trang đang chạy sẵn (npm run dev / npm run preview / link GitHub Pages)
-//   /duong/dan/thu/muc            tự bật máy chủ vite cho thư mục đó
+//   /duong/dan/thu/muc            tự bật máy chủ vite cho thư mục mã đó
+//   dist                          thử bản đóng gói (npm run build), đúng bản sẽ đưa lên web
 // Đường dẫn Chrome: biến môi trường CHROME, không có thì dò chỗ cài thường gặp.
 import puppeteer from 'puppeteer-core';
 import { existsSync, mkdirSync, statSync } from 'node:fs';
@@ -33,8 +34,12 @@ export async function moTrang( thamSo = process.argv[ 2 ] ) {
 	if ( thamSo && /^https?:/.test( thamSo ) ) return { url: thamSo.endsWith( '/' ) ? thamSo : thamSo + '/', dong: async () => {} };
 	const root = thamSo ? resolve( thamSo ) : GOC;
 	if ( ! existsSync( join( root, 'index.html' ) ) || ! statSync( root ).isDirectory() ) throw new Error( 'Không phải thư mục trang: ' + root );
+	if ( existsSync( join( root, 'du_lieu.json' ) ) ) {                   // bản đóng gói: phục vụ nguyên tệp như máy chủ web thật
+		const { preview } = await import( 'vite' );
+		const sv = await preview( { root, configFile: false, logLevel: 'error', build: { outDir: root }, preview: { port: 5198, strictPort: false, host: '127.0.0.1' } } );
+		return { url: sv.resolvedUrls.local[ 0 ], dong: () => new Promise( ( r ) => sv.httpServer.close( r ) ) };
+	}
 	if ( ! existsSync( join( root, 'public', 'du_lieu.json' ) ) ) throw new Error( 'Chưa có public/du_lieu.json: chạy blender/xuat_web.py trước.' );
-	if ( root === GOC && ! existsSync( join( root, 'public', 'draco' ) ) ) await import( '../cong_cu/chep_draco.mjs' );
 	const { createServer } = await import( 'vite' );
 	const sv = await createServer( { root, logLevel: 'error', server: { port: 5199, strictPort: false, host: '127.0.0.1' } } );
 	await sv.listen();

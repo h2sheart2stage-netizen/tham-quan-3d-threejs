@@ -6,9 +6,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node cong_cu/chep_draco.mjs",
     "dev": "vite",
-    "prebuild": "node cong_cu/chep_draco.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "dong-goi-skill": "node cong_cu/dong_goi_skill.mjs"

@@ -8,7 +8,7 @@ description: Biến một cảnh Blender thành trang web tham quan 3D đi lại
 Skill này đi kèm **mã mẫu đã chạy thật** (thư mục `mau/` cạnh file này). Việc của agent: chép mẫu ra một thư mục dự án,
 đọc cảnh Blender của người dùng, viết cấu hình, xuất, chạy, đo, sửa đến khi đạt, rồi (nếu người dùng muốn) đưa lên web.
 
-- Bản chạy thật làm bằng đúng mã này: https://h2sheart2stage-netizen.github.io/cong-le-hoi-3d/
+- Mã này đã chạy thật cho một phối cảnh cổng lễ hội (~2,5 triệu tam giác, 120 khung/giây trên Mac M2 Pro).
 - Kho mã: https://github.com/h2sheart2stage-netizen/tham-quan-3d-threejs
 - Không có `mau/` (chỉ chép mỗi thư mục skill)? Lấy mã bằng `git clone https://github.com/h2sheart2stage-netizen/tham-quan-3d-threejs`.
 

@@ -1,4 +1,4 @@
-// VÍ DỤ THẬT: cấu hình web của cảnh cổng lễ hội (bản đang chạy: https://h2sheart2stage-netizen.github.io/cong-le-hoi-3d/).
+// VÍ DỤ THẬT: cấu hình web của cảnh cổng lễ hội (ảnh minh hoạ trong README).
 // Muốn dùng cho cảnh của bạn: chép file này đè lên src/cau_hinh.js rồi sửa từng mục.
 // (Dữ liệu cổng không có trong kho; file này để xem một cấu hình đầy đủ trông thế nào.)
 

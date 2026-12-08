@@ -1,4 +1,4 @@
-# VÍ DỤ THẬT: cấu hình xuất của cảnh cổng lễ hội (https://h2sheart2stage-netizen.github.io/cong-le-hoi-3d/).
+# VÍ DỤ THẬT: cấu hình xuất của cảnh cổng lễ hội (ảnh minh hoạ trong README).
 # File .blend của cổng KHÔNG có trong kho này; file này chỉ để xem một cấu hình đầy đủ trông thế nào.
 #
 #   blender -b cong_ngay.blend -P blender/xuat_web.py -- --cau-hinh vi_du_cong/xuat_cau_hinh.py

@@ -3,8 +3,7 @@
 Biến một cảnh dựng trong Blender thành trang web mà khách mở link là **đi dạo được trong cảnh**, trên máy tính lẫn điện thoại,
 không cài gì. Có ngày / đêm, nút bay tới các góc camera đặt sẵn, va chạm với vật cản. Đưa lên GitHub Pages miễn phí.
 
-**Xem bản chạy thật:** https://h2sheart2stage-netizen.github.io/cong-le-hoi-3d/
-(phối cảnh cổng lễ hội; ~2,5 triệu tam giác, 120 khung/giây trên Mac M2 Pro)
+Ảnh dưới chụp từ một phối cảnh cổng lễ hội làm bằng đúng mã này (~2,5 triệu tam giác, 120 khung/giây trên Mac M2 Pro).
 
 | Ban ngày | Ban đêm |
 | --- | --- |

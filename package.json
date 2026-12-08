@@ -1,0 +1,26 @@
+{
+  "name": "tham-quan-3d-threejs",
+  "version": "1.0.0",
+  "description": "Trang tham quan 3D đi lại được trên web, xuất từ cảnh Blender, chạy bằng three.js",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node cong_cu/chep_draco.mjs",
+    "dev": "vite",
+    "prebuild": "node cong_cu/chep_draco.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "dong-goi-skill": "node cong_cu/dong_goi_skill.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "25.17.0",
+    "vite": "8.3.8"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

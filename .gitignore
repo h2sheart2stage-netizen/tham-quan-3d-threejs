@@ -1,0 +1,16 @@
+# gói cài bằng npm
+node_modules/
+# bản đóng gói (npm run build)
+dist/
+# dữ liệu cảnh do blender/xuat_web.py ghi ra, và bộ giải nén Draco chép từ three
+public/
+_tam_xuat/
+# file Blender (cảnh mẫu dựng bằng blender/tao_canh_mau.py, cảnh riêng của bạn)
+*.blend
+*.blend1
+canh_mau/
+# skill đóng gói (npm run dong-goi-skill)
+ban_skill/
+# ảnh, kết quả của các bài thử trong kiem/
+kiem/ket_qua/
+.DS_Store

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%23f2a9c2%22/%3E%3C/svg%3E">
+<title>Tham quan 3D</title>
+<!-- Chữ trên trang (tiêu đề, tên cảnh...) sửa trong src/cau_hinh.js, không sửa ở đây. -->
+<!-- noindex: Google không liệt kê trang (hợp với phối cảnh gửi khách). Muốn ai cũng tìm thấy thì xoá dòng dưới. -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+	/* màu chủ đạo: --hong (chữ nhỏ, nút đêm, thanh tải). Đổi theo cảnh của bạn. */
+	:root { --nen: rgba(18, 16, 20, 0.56); --vien: rgba(255, 255, 255, 0.14); --chu: #f6f1ec; --hong: #f2a9c2; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0c10; color: var(--chu);
+		font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+	#khung, #khung canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+	button { font: inherit; color: inherit; cursor: pointer; }
+
+	/* màn tải */
+	#tai { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 30%, #2a2026 0%, #0d0c10 70%); z-index: 30; transition: opacity .8s ease .15s, visibility 0s linear 1s; }
+	#tai.xong { opacity: 0; visibility: hidden; }
+	.the-tai { width: min(420px, 84vw); text-align: center; }
+	.the-tai .nho { letter-spacing: .32em; text-transform: uppercase; font-size: 11px; color: var(--hong); opacity: .9; }
+	.the-tai h1 { font-weight: 600; font-size: 26px; letter-spacing: .01em; margin: 10px 0 4px; }
+	.the-tai p { margin: 0 0 26px; opacity: .62; }
+	.ray { height: 3px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+	#tai-thanh { height: 100%; width: 0; background: linear-gradient(90deg, #f6b3ca, #fff1f5); transition: width .25s ease; }
+	#tai-chu { margin-top: 12px; font-size: 11px; letter-spacing: .06em; opacity: .5; min-height: 1.4em; }
+
+	/* màn mở đầu */
+	#mo-dau { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(8, 7, 10, .38); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: 20; transition: opacity .45s ease, visibility 0s linear .45s; }
+	#mo-dau.an { opacity: 0; visibility: hidden; }
+	.the { width: min(440px, 88vw); padding: 26px 26px 22px; border-radius: 18px; background: var(--nen); border: 1px solid var(--vien);
+		backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+	.the .nho { letter-spacing: .28em; text-transform: uppercase; font-size: 11px; color: var(--hong); }
+	.the h2 { margin: 8px 0 14px; font-size: 21px; font-weight: 600; }
+	.phim { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0 0 20px; opacity: .9; }
+	.phim b { font-weight: 600; white-space: nowrap; }
+	kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); font: 600 12px/18px inherit; text-align: center; margin-right: 2px; }
+	#vao { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: #f6efe9; color: #1a1416; font-weight: 600; font-size: 15px; transition: transform .15s ease, background .15s; }
+	#vao:hover { background: #fff; } #vao:active { transform: scale(.98); }
+	.chi-dt { display: none; } body.dt .chi-dt { display: grid; } body.dt .chi-mt { display: none; }
+
+	/* thanh dưới */
+	#thanh { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10; display: flex; gap: 8px; align-items: center;
+		padding: 6px; border-radius: 14px; background: var(--nen); border: 1px solid var(--vien); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; }
+	#thanh::-webkit-scrollbar { display: none; }
+	#diem { display: flex; gap: 4px; }
+	#thanh button { border: 0; background: transparent; padding: 8px 12px; border-radius: 9px; white-space: nowrap; font-size: 13px; opacity: .88; transition: background .15s, opacity .15s; }
+	#thanh button:hover { background: rgba(255,255,255,.1); opacity: 1; }
+	#thanh .vach { width: 1px; align-self: stretch; margin: 6px 2px; background: var(--vien); }
+	#nut-dem { background: rgba(242,169,194,.16) !important; color: #ffd9e6; }
+
+	#goc { position: fixed; left: max(18px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); z-index: 10; pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+	#goc .nho { letter-spacing: .26em; text-transform: uppercase; font-size: 10px; color: var(--hong); }
+	#goc .ten { font-weight: 600; font-size: 15px; }
+
+	#huong-dan { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; background: rgba(8,7,10,.3); transition: opacity .3s, visibility 0s linear .3s; }
+	#huong-dan.an { opacity: 0; visibility: hidden; }
+
+	/* cần điều khiển */
+	#can { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); z-index: 15; pointer-events: none; opacity: 0; transition: opacity .15s; }
+	#can.hien { opacity: 1; }
+	#can-num { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.55); transform: translate(-50%,-50%); }
+	#goi-y-dt { position: fixed; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px); left: 0; right: 0; display: none; justify-content: space-between; padding: 0 22px; z-index: 9; pointer-events: none; font-size: 12px; opacity: .7; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+	body.dt #goi-y-dt { display: flex; }
+	body.dt #nut-full { display: none; }
+	@media (max-width: 600px) {
+		#goc { display: none; }
+		#thanh { flex-wrap: wrap; justify-content: center; width: calc(100vw - 16px); gap: 2px 4px; padding: 5px; }
+		#diem { flex-wrap: wrap; justify-content: center; gap: 2px; width: 100%; }
+		#thanh button { padding: 7px 8px; font-size: 12.5px; }
+		#thanh .vach { display: none; }
+		#goi-y-dt { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 96px); }
+	}
+</style>
+</head>
+<body>
+<div id="khung"></div>
+
+<div id="tai"><div class="the-tai">
+	<div class="nho" data-chu="nho"></div>
+	<h1 data-chu="tieuDe"></h1>
+	<p data-chu="phu"></p>
+	<div class="ray"><div id="tai-thanh"></div></div>
+	<div id="tai-chu">Đang tải dữ liệu…</div>
+</div></div>
+
+<div id="mo-dau"><div class="the">
+	<div class="nho" data-chu="nho"></div>
+	<h2 data-chu="moDau"></h2>
+	<div class="phim chi-mt">
+		<b>Kéo chuột</b><span>Nhìn quanh</span>
+		<b>Bấm mặt sân</b><span>Đi tới chỗ vừa bấm</span>
+		<b>Lăn chuột</b><span>Tiến tới, lùi lại</span>
+		<b><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></b><span>Đi bằng bàn phím, giữ Shift để đi nhanh</span>
+	</div>
+	<div class="phim chi-dt">
+		<b>Ngón trái</b><span>Đặt ở nửa trái màn hình rồi kéo để đi</span>
+		<b>Ngón phải</b><span>Vuốt ở nửa phải để nhìn quanh</span>
+		<b>Chạm sân</b><span>Chạm nhẹ lên mặt sân để đi tới đó</span>
+		<b>Nút dưới</b><span>Bay tới các góc đẹp, đổi ngày / đêm</span>
+	</div>
+	<button id="vao">Bắt đầu tham quan</button>
+</div></div>
+
+<div id="huong-dan" class="an"><div class="the">
+	<div class="nho">Hướng dẫn</div>
+	<h2>Cách đi lại</h2>
+	<div class="phim chi-mt">
+		<b>Kéo chuột</b><span>Nhìn quanh</span>
+		<b>Bấm mặt sân</b><span>Đi tới chỗ có vòng tròn trắng</span>
+		<b>Lăn chuột</b><span>Tiến tới, lùi lại</span>
+		<b><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></b><span>Đi bằng bàn phím (W A S D cũng được)</span>
+		<b><kbd>Q</kbd><kbd>E</kbd></b><span>Xoay trái, xoay phải</span>
+		<b><kbd>Shift</kbd></b><span>Giữ để đi nhanh</span>
+	</div>
+	<div class="phim chi-dt">
+		<b>Ngón trái</b><span>Kéo để đi, kéo càng xa đi càng nhanh</span>
+		<b>Ngón phải</b><span>Vuốt để nhìn quanh</span>
+		<b>Chạm sân</b><span>Chạm nhẹ lên mặt sân để đi tới đó</span>
+	</div>
+</div></div>
+
+<div id="goc"><div class="nho" data-chu="gocNho"></div><div class="ten" data-chu="gocTen"></div></div>
+<div id="thanh">
+	<div id="diem"></div>
+	<div class="vach"></div>
+	<button id="nut-dem">Ban đêm</button>
+	<button id="nut-full" class="chi-mt-nut">Toàn màn hình</button>
+	<button id="nut-hd">?</button>
+</div>
+<div id="goi-y-dt"><span>Kéo để đi</span><span>Vuốt để nhìn</span></div>
+<div id="can"><div id="can-num"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
